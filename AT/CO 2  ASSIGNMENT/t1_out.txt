@@ -1,0 +1,21 @@
+| map | algo | expanded | generated | max frontier | path cost | optimal? | time ms |
+|---|---|---|---|---|---|---|---|
+| M1 open roads (5% obstacles) | UCS | 3,540 | 3,540 | 63 | 120 | True | 12.7 |
+| M1 open roads (5% obstacles) | Greedy | 129 | 281 | 153 | 128 | False | 0.7 |
+| M1 open roads (5% obstacles) | A* | 159 | 337 | 179 | 120 | True | 0.8 |
+| M2 perfect maze (dead ends) | UCS | 924 | 925 | 5 | 668 | True | 2.6 |
+| M2 perfect maze (dead ends) | Greedy | 732 | 744 | 13 | 668 | True | 2.3 |
+| M2 perfect maze (dead ends) | A* | 865 | 868 | 5 | 668 | True | 2.6 |
+| M3 dead-end cup trap | UCS | 3,640 | 3,646 | 67 | 88 | True | 13.3 |
+| M3 dead-end cup trap | Greedy | 924 | 1,031 | 108 | 88 | True | 3.5 |
+| M3 dead-end cup trap | A* | 1,400 | 1,510 | 111 | 88 | True | 5.3 |
+| M4 swamp band (cost 5) with detour | UCS | 3,649 | 3,703 | 136 | 98 | True | 12.9 |
+| M4 swamp band (cost 5) with detour | Greedy | 57 | 170 | 114 | 140 | False | 0.3 |
+| M4 swamp band (cost 5) with detour | A* | 1,085 | 1,281 | 197 | 98 | True | 4.0 |
+
+OPEN-ROAD TRIPS: 200 random start/goal pairs on M1 (seed 5)
+| algo | mean expanded | % trips optimal | mean cost excess % |
+|---|---|---|---|
+| UCS | 1,815 | 100.0 | 0.00 |
+| Greedy | 43 | 60.0 | 2.49 |
+| A* | 54 | 100.0 | 0.00 |

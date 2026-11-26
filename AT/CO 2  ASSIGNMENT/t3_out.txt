@@ -1,0 +1,19 @@
+| b | d | test | minimax nodes | PREDICTED a-b nodes | a-b nodes | a-b leaves | cutoffs | a-b/minimax |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 6 | 1 best ordering | 5,461 | 268 | 268 | 127 | 99 | 0.049 |
+| 4 | 6 | 2 worst ordering | 5,461 | 5,461 | 4,785 | 3,516 | 696 | 0.876 |
+| 4 | 6 | 3a all leaves equal | 5,461 | 268 | 268 | 127 | 99 | 0.049 |
+| 4 | 6 | 3b random ordering (100 shuffles): mean | 5,461 | leaves≈b^(3d/4)=512 | 1,457 | 939 | 322 | 0.267 |
+| 4 | 6 | 3b random ordering: min / max nodes | | | 820 / 2,074 | | | |
+| 3 | 8 | 1 best ordering | 9,841 | 393 | 393 | 161 | 152 | 0.040 |
+| 3 | 8 | 2 worst ordering | 9,841 | 9,841 | 7,864 | 5,089 | 1,469 | 0.799 |
+| 3 | 8 | 3a all leaves equal | 9,841 | 393 | 393 | 161 | 152 | 0.040 |
+| 3 | 8 | 3b random ordering (100 shuffles): mean | 9,841 | leaves≈b^(3d/4)=729 | 2,143 | 1,202 | 543 | 0.218 |
+| 3 | 8 | 3b random ordering: min / max nodes | | | 1,144 / 3,428 | | | |
+| 5 | 5 | 1 best ordering | 3,906 | 242 | 242 | 149 | 56 | 0.062 |
+| 5 | 5 | 2 worst ordering | 3,906 | 3,906 | 3,617 | 2,862 | 355 | 0.926 |
+| 5 | 5 | 3a all leaves equal | 3,906 | 242 | 242 | 149 | 56 | 0.062 |
+| 5 | 5 | 3b random ordering (100 shuffles): mean | 3,906 | leaves≈b^(3d/4)=418 | 986 | 707 | 162 | 0.252 |
+| 5 | 5 | 3b random ordering: min / max nodes | | | 461 / 1,636 | | | |
+
+Same b=4, d=6 (4,096 leaves): alpha-beta leaf evaluations range from 127 (best order) to 3516 (worst order): factor 27.7

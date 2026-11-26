@@ -1,0 +1,52 @@
+## 4A. Most general unifiers (five designed pairs; hand derivation in the report, computed here as a check)
+
+| pair | unifier |
+|---|---|
+| 1 plain: `P(?x,F(?y))` ~ `P(A,F(B))` | {?x/A, ?y/B} |
+| 2 variable bound to a term containing a variable: `Knows(John,?x)` ~ `Knows(?y,Mother(?y))` | {?x/Mother(John), ?y/John} |
+| 3 occurs check matters: P(x) vs P(F(x)): `P(?x)` ~ `P(F(?x))` | FAIL |
+| 3b same pair WITHOUT occurs check: `P(?x)` ~ `P(F(?x))` | (no occurs check) ACCEPTED: x would be bound to F(x), an infinite term (wrong) |
+| 4 standardising apart is essential: Knows(John,x) vs Knows(x,Elizabeth): `Knows(John,?x)` ~ `Knows(?x,Elizabeth)` | FAIL |
+| 4b after renaming x -> x1 in the second atom: `Knows(John,?x)` ~ `Knows(?x1,Elizabeth)` | {?x/Elizabeth, ?x1/John} |
+| 5 composition: Q(F(x),y,G(y)) vs Q(F(z),H(z),G(H(w))): `Q(F(?x),?y,G(?y))` ~ `Q(F(?z),H(?z),G(H(?w)))` | {?x/?w, ?y/H(?w), ?z/?w} |
+
+Substitution composition check: s1 = {x/F(y), y/z}, s2 = {y/A, z/B}: compose(s1,s2) = {?x/F(A), ?y/B, ?z/B} ; apply(apply(x,s1),s2) = F(B)
+
+Which of my test pairs gives a WRONG answer if the occurs check is removed? Pair 3 (P(x) ~ P(F(x))): it is wrongly "unified"; all other pairs behave identically.
+
+### Lifted Modus Ponens demonstration
+
+rule  King(x) Γêº Greedy(x) ΓçÆ Evil(x);  atoms: King(John), Greedy(y), King(Richard)  Γèó  ['Evil(John)', 'Evil(Richard)']   (first: ╬╕ = {x/John, y/John}; second: ╬╕ = {x/Richard, y/Richard} because Greedy(y) with a free y says everybody is greedy)
+
+## 4B. Ground-clause growth (propositionalisation)
+
+Ground instances of ONE rule with v variables over k constants (counted by generating them for k Γëñ 12 or v Γëñ 3; formula k^v beyond):
+
+| k | v=1 | v=2 | v=3 | v=4 | predicate arity a=1 ground atoms | a=2 | a=3 | a=4 |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 3 | 9 | 27 | 81 | 3 | 9 | 27 | 81 |
+| 5 | 5 | 25 | 125 | 625 | 5 | 25 | 125 | 625 |
+| 10 | 10 | 100 | 1,000 | 10,000 | 10 | 100 | 1,000 | 10,000 |
+| 20 | 20 | 400 | 8,000 | 160,000 | 20 | 400 | 8,000 | 160,000 |
+| 30 | 30 | 900 | 27,000 | 810,000 | 30 | 900 | 27,000 | 810,000 |
+
+With function symbols the number of ground terms is infinite; with a depth bound d (k constants):
+
+| depth bound d | 1 constant + unary F | 2 constants + unary F | 2 constants + binary G (counted) | binary recurrence T(d) = 2 + T(d-1)┬▓ |
+|---|---|---|---|---|
+| 0 | 1 | 2 | 2 | 2 |
+| 1 | 2 | 4 | 6 | 6 |
+| 2 | 3 | 6 | 38 | 38 |
+| 3 | 4 | 8 | 1446 | 1,446 |
+| 4 | 5 | 10 | not generated (too many) | 2,090,918 |
+
+## 4C. Lifted vs propositional inference on the same query (Path(c1, ck) over a chain of k nodes)
+
+KB: Edge(ci,ci+1) for i<k; Path(x,y) ΓçÉ Edge(x,y);  Path(x,z) ΓçÉ Edge(x,y) Γêº Path(y,z).
+
+| k | lifted: unifications (no index) | lifted: unifications (indexed) | lifted time ms (indexed) | propositional: ground clauses | prop: rule checks to fixed point | prop: rule firings | prop time ms (grounding + inference) | both derive Path(c1,ck) |
+|---|---|---|---|---|---|---|---|---|
+| 5 | 50 | 18 | 0.4 | 150 | 600 | 10 | 0.3 | True |
+| 10 | 200 | 38 | 0.8 | 1,100 | 9,900 | 45 | 4.8 | True |
+| 20 | 800 | 78 | 1.8 | 8,400 | 159,600 | 190 | 74.4 | True |
+| 30 | 1,800 | 118 | 3.5 | 27,900 | 809,100 | 435 | 363.0 | True |

@@ -1,0 +1,11 @@
+| n | method | complete tours | search nodes | time ms | same optimum? | tours pruned away |
+|---|---|---|---|---|---|---|
+| 8 | exhaustive | 2,520 | 5,040 | 2.6 | True | |
+| 8 | branch&bound | 45 | 1,107 | 1.7 | True | 98.2 % |
+| 9 | exhaustive | 20,160 | 40,320 | 22.9 | True | |
+| 9 | branch&bound | 75 | 3,634 | 6.1 | True | 99.6 % |
+| 10 | exhaustive | 181,440 | 362,880 | 213.7 | True | |
+| 10 | branch&bound | 171 | 13,793 | 26.6 | True | 99.9 % |
+| 11 | exhaustive | 1,814,400 | 3,628,800 | 2,319.6 | True | |
+| 11 | branch&bound | 400 | 49,881 | 104.0 | True | 100.0 % |
+| 12 | branch&bound | 636 | 191,106 | 435.4 | not checked | n/a (exhaustive too slow) |

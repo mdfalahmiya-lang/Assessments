@@ -1,0 +1,50 @@
+## T6 correctness: 5 cities, ALL 12 distinct tours listed (hand-checkable)
+  tour (0, 1, 2, 4, 3) length 15.657
+  tour (0, 1, 2, 3, 4) length 19.214
+  tour (0, 1, 4, 2, 3) length 19.214
+  tour (0, 2, 1, 4, 3) length 19.214
+  tour (0, 3, 1, 2, 4) length 19.214
+  tour (0, 1, 3, 4, 2) length 19.657
+  tour (0, 3, 2, 1, 4) length 20.770
+  tour (0, 1, 3, 2, 4) length 21.214
+  tour (0, 1, 4, 3, 2) length 21.214
+  tour (0, 2, 1, 3, 4) length 21.214
+  tour (0, 2, 4, 1, 3) length 21.214
+  tour (0, 2, 3, 1, 4) length 24.770
+  exhaustive optimum 15.657 tour (0, 1, 2, 4, 3); independent minimum of the list above 15.657; Held-Karp 15.657
+  circle test: exhaustive 60.0000 vs regular-hexagon perimeter 6*10 = 60.0000 -> PASS
+
+## T6 growth: exhaustive search, one random instance per n
+| n | permutations generated | (n-1)! | tours evaluated | PREDICTED (n-1)!/2 | optimum | equals Held-Karp? | time s | time ratio to n-1 |
+|---|---|---|---|---|---|---|---|---|
+| 5 | 24 | 24 | 12 | 12 | 186.539 | True | 0.000 |  |
+| 6 | 120 | 120 | 60 | 60 | 234.260 | True | 0.000 | 4.0 |
+| 7 | 720 | 720 | 360 | 360 | 222.504 | True | 0.000 | 6.5 |
+| 8 | 5,040 | 5,040 | 2,520 | 2,520 | 235.269 | True | 0.002 | 7.2 |
+| 9 | 40,320 | 40,320 | 20,160 | 20,160 | 247.234 | True | 0.024 | 10.0 |
+| 10 | 362,880 | 362,880 | 181,440 | 181,440 | 210.017 | True | 0.218 | 9.0 |
+| 11 | 3,628,800 | 3,628,800 | 1,814,400 | 1,814,400 | 249.538 | True | 2.280 | 10.5 |
+
+## T6 local search: 2-opt hill climbing, 20 runs per setting (seeds 9000+run), excess over exhaustive optimum
+| n | restarts | runs reaching optimum | mean excess % | max excess % | mean time ms | mean improving moves |
+|---|---|---|---|---|---|---|
+| 8 | 1 | 20/20 | 0.00 | 0.00 | 0.03 | 5.0 |
+| 8 | 10 | 20/20 | 0.00 | 0.00 | 0.22 | 55.9 |
+| 9 | 1 | 12/20 | 1.70 | 4.24 | 0.03 | 7.2 |
+| 9 | 10 | 20/20 | -0.00 | -0.00 | 0.34 | 80.9 |
+| 10 | 1 | 20/20 | -0.00 | -0.00 | 0.05 | 9.2 |
+| 10 | 10 | 20/20 | -0.00 | -0.00 | 0.41 | 91.2 |
+| 11 | 1 | 16/20 | 0.30 | 1.52 | 0.06 | 12.2 |
+| 11 | 10 | 20/20 | 0.00 | 0.00 | 0.52 | 121.8 |
+
+  n=50: 2-opt, 10 restarts: length 591.4, 0.02 s (exhaustive would need 3.04e+62 tours)
+
+  n=100: 2-opt, 10 restarts: length 804.5, 0.07 s (exhaustive would need 4.67e+155 tours)
+
+  deployment extrapolation from measured exhaustive times (time grows x(n-1)):
+   n=9: measured 0.02 s
+   n=10: measured 0.22 s
+   n=11: measured 2.28 s
+   n=12: estimated 25.08 s
+   n=13: estimated 301.01 s
+

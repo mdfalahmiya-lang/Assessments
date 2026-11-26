@@ -1,0 +1,54 @@
+| instance | algorithm | outcome | nodes | backtracks | checks | wipe-outs |
+|---|---|---|---|---|---|---|
+| I1 8-cycle, 2 slots, E0 pinned to slot 0 | BT | solved | 12 | 0 | 12 | 0 |
+| I1 8-cycle, 2 slots, E0 pinned to slot 0 | AC3+BT | solved | 8 | 0 | 43 | 0 |
+| I1 8-cycle, 2 slots, E0 pinned to slot 0 | MAC | solved | 8 | 0 | 43 | 0 |
+| I2 triangle, 2 slots, E0 pinned | BT | no solution (after search) | 5 | 3 | 5 | 0 |
+| I2 triangle, 2 slots, E0 pinned | AC3+BT | no solution (by propagation alone) | 0 | 0 | 10 | 1 |
+| I2 triangle, 2 slots, E0 pinned | MAC | no solution (by propagation alone) | 0 | 0 | 10 | 1 |
+| I3 odd 9-cycle, 2 slots, nothing pinned (arc-consistent but unsolvable) | BT | no solution (after search) | 34 | 17 | 34 | 0 |
+| I3 odd 9-cycle, 2 slots, nothing pinned (arc-consistent but unsolvable) | AC3+BT | no solution (after search) | 34 | 17 | 88 | 0 |
+| I3 odd 9-cycle, 2 slots, nothing pinned (arc-consistent but unsolvable) | MAC | no solution (after search) | 2 | 1 | 88 | 2 |
+
+TRACE I1 8-cycle, 2 slots, E0 pinned to slot 0: propagation succeeded; domain sizes after each removal step (revise x vs y):
+  start: [1, 2, 2, 2, 2, 2, 2, 2]
+  step 1: revise E1 against E0 -> sizes [1, 1, 2, 2, 2, 2, 2, 2]
+  step 2: revise E2 against E1 -> sizes [1, 1, 1, 2, 2, 2, 2, 2]
+  step 3: revise E3 against E2 -> sizes [1, 1, 1, 1, 2, 2, 2, 2]
+  step 4: revise E4 against E3 -> sizes [1, 1, 1, 1, 1, 2, 2, 2]
+  step 5: revise E5 against E4 -> sizes [1, 1, 1, 1, 1, 1, 2, 2]
+  step 6: revise E6 against E5 -> sizes [1, 1, 1, 1, 1, 1, 1, 2]
+  step 7: revise E7 against E0 -> sizes [1, 1, 1, 1, 1, 1, 1, 1]
+  final domains: [[0], [1], [0], [1], [0], [1], [0], [1]]
+
+TRACE I2 triangle, 2 slots, E0 pinned: propagation hit a wipe-out; domain sizes after each removal step (revise x vs y):
+  start: [1, 2, 2]
+  step 1: revise E1 against E0 -> sizes [1, 1, 2]
+  step 2: revise E2 against E0 -> sizes [1, 1, 1]
+  step 3: revise E2 against E1 -> sizes [1, 1, 0]
+  final domains: [[0], [1], []]
+
+SCALING: random timetables, 4 slots, mean degree 6; 5 instances per n; node cap 300,000 (DNF if exceeded)
+| exams n | algorithm | solved / unsat / DNF | mean nodes | mean backtracks | mean checks | mean wipe-outs |
+|---|---|---|---|---|---|---|
+| 10 | BT | 1 / 4 / 0 | 2,600 | 649 | 6,384 | 0.0 |
+| 10 | AC3+BT | 1 / 4 / 0 | 2,600 | 649 | 6,692 | 0.0 |
+| 10 | MAC | 1 / 4 / 0 | 93 | 34 | 5,476 | 57.6 |
+| 15 | BT | 3 / 1 / 1 | 60,750 | 15,181 | 158,437 | 0.0 |
+| 15 | AC3+BT | 3 / 1 / 1 | 60,750 | 15,181 | 158,855 | 0.0 |
+| 15 | MAC | 3 / 2 / 0 | 117 | 41 | 6,964 | 67.8 |
+| 20 | BT | 5 / 0 / 0 | 16,777 | 4,183 | 45,063 | 0.0 |
+| 20 | AC3+BT | 5 / 0 / 0 | 16,777 | 4,183 | 45,645 | 0.0 |
+| 20 | MAC | 5 / 0 / 0 | 42 | 8 | 3,076 | 14.4 |
+| 25 | BT | 5 / 0 / 0 | 14,123 | 3,516 | 39,070 | 0.0 |
+| 25 | AC3+BT | 5 / 0 / 0 | 14,123 | 3,516 | 39,824 | 0.0 |
+| 25 | MAC | 5 / 0 / 0 | 66 | 16 | 4,777 | 24.8 |
+| 30 | BT | 2 / 0 / 3 | 189,170 | 47,277 | 557,359 | 0.0 |
+| 30 | AC3+BT | 2 / 0 / 3 | 189,170 | 47,277 | 558,297 | 0.0 |
+| 30 | MAC | 5 / 0 / 0 | 528 | 218 | 32,215 | 280.0 |
+| 35 | BT | 2 / 0 / 3 | 180,569 | 45,125 | 581,547 | 0.0 |
+| 35 | AC3+BT | 2 / 0 / 3 | 180,569 | 45,125 | 582,649 | 0.0 |
+| 35 | MAC | 4 / 1 / 0 | 1,529 | 530 | 224,405 | 971.8 |
+| 40 | BT | 3 / 0 / 2 | 170,704 | 42,655 | 505,158 | 0.0 |
+| 40 | AC3+BT | 3 / 0 / 2 | 170,704 | 42,655 | 506,298 | 0.0 |
+| 40 | MAC | 5 / 0 / 0 | 43 | 1 | 2,848 | 2.0 |

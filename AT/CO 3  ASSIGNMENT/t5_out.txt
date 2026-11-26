@@ -1,0 +1,86 @@
+## 5A. Conversion to CNF with Skolemisation (every step)
+
+**S1 every employee who handled a restricted document is authorised**
+
+1. original: `ΓêÇe ΓêÇd ((Employee(?e) Γêº Document(?d) Γêº Restricted(?d) Γêº Handled(?e,?d)) ΓçÆ Authorised(?e))`
+2. eliminate ΓçÆ: `ΓêÇe ΓêÇd (┬¼(Employee(?e) Γêº Document(?d) Γêº Restricted(?d) Γêº Handled(?e,?d)) Γê¿ Authorised(?e))`
+3. move ┬¼ inward: `ΓêÇe ΓêÇd ((┬¼Employee(?e) Γê¿ ┬¼Document(?d) Γê¿ ┬¼Restricted(?d) Γê¿ ┬¼Handled(?e,?d)) Γê¿ Authorised(?e))`
+4. standardise variables apart: `ΓêÇe1 ΓêÇd2 ((┬¼Employee(?e1) Γê¿ ┬¼Document(?d2) Γê¿ ┬¼Restricted(?d2) Γê¿ ┬¼Handled(?e1,?d2)) Γê¿ Authorised(?e1))`
+5. Skolemise: `ΓêÇe1 ΓêÇd2 ((┬¼Employee(?e1) Γê¿ ┬¼Document(?d2) Γê¿ ┬¼Restricted(?d2) Γê¿ ┬¼Handled(?e1,?d2)) Γê¿ Authorised(?e1))`
+6. drop ΓêÇ and distribute Γê¿ over Γêº: `((┬¼Employee(?e1) Γê¿ ┬¼Document(?d2) Γê¿ ┬¼Restricted(?d2) Γê¿ ┬¼Handled(?e1,?d2)) Γê¿ Authorised(?e1))`
+7. clauses: {┬¼Employee(?e1), ┬¼Document(?d2), ┬¼Restricted(?d2), ┬¼Handled(?e1,?d2), Authorised(?e1)}
+
+**S2 every document containing patient data is restricted**
+
+1. original: `ΓêÇd ((Document(?d) Γêº ContainsPatientData(?d)) ΓçÆ Restricted(?d))`
+2. eliminate ΓçÆ: `ΓêÇd (┬¼(Document(?d) Γêº ContainsPatientData(?d)) Γê¿ Restricted(?d))`
+3. move ┬¼ inward: `ΓêÇd ((┬¼Document(?d) Γê¿ ┬¼ContainsPatientData(?d)) Γê¿ Restricted(?d))`
+4. standardise variables apart: `ΓêÇd3 ((┬¼Document(?d3) Γê¿ ┬¼ContainsPatientData(?d3)) Γê¿ Restricted(?d3))`
+5. Skolemise: `ΓêÇd3 ((┬¼Document(?d3) Γê¿ ┬¼ContainsPatientData(?d3)) Γê¿ Restricted(?d3))`
+6. drop ΓêÇ and distribute Γê¿ over Γêº: `((┬¼Document(?d3) Γê¿ ┬¼ContainsPatientData(?d3)) Γê¿ Restricted(?d3))`
+7. clauses: {┬¼Document(?d3), ┬¼ContainsPatientData(?d3), Restricted(?d3)}
+
+**S3 some employee handled every audited document**
+
+1. original: `Γêâe (Employee(?e) Γêº ΓêÇd ((Document(?d) Γêº Audited(?d)) ΓçÆ Handled(?e,?d)))`
+2. eliminate ΓçÆ: `Γêâe (Employee(?e) Γêº ΓêÇd (┬¼(Document(?d) Γêº Audited(?d)) Γê¿ Handled(?e,?d)))`
+3. move ┬¼ inward: `Γêâe (Employee(?e) Γêº ΓêÇd ((┬¼Document(?d) Γê¿ ┬¼Audited(?d)) Γê¿ Handled(?e,?d)))`
+4. standardise variables apart: `Γêâe4 (Employee(?e4) Γêº ΓêÇd5 ((┬¼Document(?d5) Γê¿ ┬¼Audited(?d5)) Γê¿ Handled(?e4,?d5)))`
+5. Skolemise: `(Employee(Sk1) Γêº ΓêÇd5 ((┬¼Document(?d5) Γê¿ ┬¼Audited(?d5)) Γê¿ Handled(Sk1,?d5)))`  ΓÇö Γêâe4 is replaced by the Skolem CONSTANT Sk1 (no universal quantifier encloses it)
+6. drop ΓêÇ and distribute Γê¿ over Γêº: `(Employee(Sk1) Γêº ((┬¼Document(?d5) Γê¿ ┬¼Audited(?d5)) Γê¿ Handled(Sk1,?d5)))`
+7. clauses: {Employee(Sk1)} ; {┬¼Document(?d5), ┬¼Audited(?d5), Handled(Sk1,?d5)}
+
+**S4 R1 contains patient data and R1 was audited**
+
+1. original: `(Document(R1) Γêº ContainsPatientData(R1) Γêº Audited(R1))`
+2. eliminate ΓçÆ: `(Document(R1) Γêº ContainsPatientData(R1) Γêº Audited(R1))`
+3. move ┬¼ inward: `(Document(R1) Γêº ContainsPatientData(R1) Γêº Audited(R1))`
+4. standardise variables apart: `(Document(R1) Γêº ContainsPatientData(R1) Γêº Audited(R1))`
+5. Skolemise: `(Document(R1) Γêº ContainsPatientData(R1) Γêº Audited(R1))`
+6. drop ΓêÇ and distribute Γê¿ over Γêº: `(Document(R1) Γêº ContainsPatientData(R1) Γêº Audited(R1))`
+7. clauses: {Document(R1)} ; {ContainsPatientData(R1)} ; {Audited(R1)}
+
+**Negated query** (query: Γêâx Authorised(x)); its negation ΓêÇx ┬¼Authorised(x) gives the clause {┬¼Authorised(x)}.
+
+KB clauses: {┬¼Employee(?e1), ┬¼Document(?d2), ┬¼Restricted(?d2), ┬¼Handled(?e1,?d2), Authorised(?e1)} ; {┬¼Document(?d3), ┬¼ContainsPatientData(?d3), Restricted(?d3)} ; {Employee(Sk1)} ; {┬¼Document(?d5), ┬¼Audited(?d5), Handled(Sk1,?d5)} ; {Document(R1)} ; {ContainsPatientData(R1)} ; {Audited(R1)} 
+
+## 5B. Proof that an authorised employee exists (strategy: set of support + unit preference)
+
+Result: **PROVED**; proof steps (resolution steps in the proof tree): 8
+
+```
+{┬¼Document(_1), ┬¼Employee(_0), ┬¼Handled(_0,_1), ┬¼Restricted(_1)} <- resolve {┬¼Authorised(_0)}  with  {┬¼Document(_1), ┬¼Employee(_0), ┬¼Handled(_0,_1), ┬¼Restricted(_1), Authorised(_0)}   ╬╕ = {?x_6/?e1_6}
+{┬¼Document(_0), ┬¼Handled(Sk1,_0), ┬¼Restricted(_0)}      <- resolve {┬¼Document(_1), ┬¼Employee(_0), ┬¼Handled(_0,_1), ┬¼Restricted(_1)}  with  {Employee(Sk1)}   ╬╕ = {?e1_6_15/Sk1}
+{┬¼ContainsPatientData(_0), ┬¼Document(_0), ┬¼Handled(Sk1,_0)} <- resolve {┬¼Document(_0), ┬¼Handled(Sk1,_0), ┬¼Restricted(_0)}  with  {┬¼ContainsPatientData(_0), ┬¼Document(_0), Restricted(_0)}   ╬╕ = {?d2_6_15_22/?d3_22}
+{┬¼ContainsPatientData(R1), ┬¼Handled(Sk1,R1)}            <- resolve {┬¼ContainsPatientData(_0), ┬¼Document(_0), ┬¼Handled(Sk1,_0)}  with  {Document(R1)}   ╬╕ = {?d3_22_55/R1}
+{┬¼Handled(Sk1,R1)}                                      <- resolve {┬¼ContainsPatientData(R1), ┬¼Handled(Sk1,R1)}  with  {ContainsPatientData(R1)}   ╬╕ = {}
+{┬¼Audited(R1), ┬¼Document(R1)}                           <- resolve {┬¼Handled(Sk1,R1)}  with  {┬¼Audited(_0), ┬¼Document(_0), Handled(Sk1,_0)}   ╬╕ = {?d5_79/R1}
+{┬¼Audited(R1)}                                          <- resolve {┬¼Audited(R1), ┬¼Document(R1)}  with  {Document(R1)}   ╬╕ = {}
+[] (empty clause)                                       <- resolve {┬¼Audited(R1)}  with  {Audited(R1)}   ╬╕ = {}
+```
+
+## 5C. Strategy comparison on the same query (kb clauses = 7)
+
+| strategy | outcome | clauses generated | successful resolution steps | unification attempts | given clauses processed | proof length | time ms |
+|---|---|---|---|---|---|---|---|
+| none | PROVED | 90 | 422 | 422 | 89 | 9 | 86.6 |
+| unit | PROVED | 39 | 49 | 49 | 18 | 9 | 4.4 |
+| sos | PROVED | 42 | 103 | 103 | 39 | 7 | 19.4 |
+| sos+unit | PROVED | 21 | 24 | 24 | 11 | 8 | 2.8 |
+
+## 5D. A second query that is NOT entailed: Γêâx (Authorised(x) Γêº Audited(x))  (clause {┬¼Authorised(x), ┬¼Audited(x)})
+
+| KB | strategy | outcome | generated | steps | unification attempts | given |
+|---|---|---|---|---|---|---|
+| original (function-free apart from Skolem constant) | none | SATURATED (no proof exists) | 98 | 466 | 571 | 106 |
+| original (function-free apart from Skolem constant) | sos | SATURATED (no proof exists) | 50 | 124 | 173 | 51 |
+| + axiom Employee(m) ΓçÆ Employee(Mgr(m)) (a function symbol) | none | CAP HIT (gave up) | 640 | 4485 | 7495 | 603 |
+| + axiom Employee(m) ΓçÆ Employee(Mgr(m)) (a function symbol) | sos | CAP HIT (gave up) | 496 | 1132 | 2066 | 484 |
+| + Mgr axiom, ENTAILED query of 5B | sos+unit | PROVED | 23 | 26 | 26 | 11 |
+
+## 5E. Comparison with the propositional prover of Task 2 on the equivalent small domain {Sk1, R1}
+
+Grounding over 2 constants gives 14 distinct ground clauses over 16 atoms (vs 8 first-order clauses).
+Propositional resolution (shortest-first): proved = True; clauses generated 21, resolvents attempted 21, subsumed 10, time 0.3 ms.
+First-order resolution (sos+unit): proved = True; clauses generated 21, resolution steps 24, unification attempts 24, time 2.9 ms.
+With 4 constants the propositional KB has 32 ground clauses and needs 37 clauses generated / 38 attempts; the first-order proof is unchanged (21 generated).

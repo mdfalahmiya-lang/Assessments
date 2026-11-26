@@ -1,0 +1,42 @@
+## 6A. Student A - forward chaining to a fixed point (all 10 rules)
+
+| facts | employees | facts inferred | rule firings | redundant derivations | iterations (incl. final no-change round) | irrelevant derived facts, predicate-level | irrelevant, fine-grained | time s |
+|---|---|---|---|---|---|---|---|---|
+| 102 | 31 | 718 (Approved 2, CanApprove 13, Conflict 28, Escalate 7, Manages 66, Peer 116, SameDept 481, Senior 5) | 4,185 | 3,467 | 6 | 88.3 % | 98.61 % (10 relevant) | 0.02 |
+| 1,001 | 297 | 10,803 (Approved 2, CanApprove 147, Conflict 296, Escalate 74, Manages 1,076, Peer 1,184, SameDept 8,019, Senior 5) | 73,034 | 62,231 | 7 | 88.6 % | 99.87 % (14 relevant) | 0.31 |
+| 10,001 | 2,964 | 108,115 (Approved 2, CanApprove 1,479, Conflict 2,960, Escalate 740, Manages 15,966, Peer 11,849, SameDept 75,114, Senior 5) | 922,141 | 814,026 | 9 | 83.9 % | 99.98 % (25 relevant) | 3.94 |
+
+## 6B. Student B - backward chaining on the same KB, query CanApprove(?m, r) for one request r (deep in the tree)
+
+| facts | request | answers | goals expanded | unifications | max depth | repeated subgoals | time ms | FC firings for comparison |
+|---|---|---|---|---|---|---|---|---|
+| 102 | r28 | ['e0', 'e1'] | 23 | 28 | 5 | 4 | 0.69 | 4185 |
+| 1,001 | r296 | ['e0', 'e4'] | 29 | 36 | 6 | 5 | 0.72 | 73034 |
+| 10,001 | r2960 | ['e0', 'e2'] | 41 | 52 | 8 | 7 | 1.06 | (6A) |
+
+Same query with NO indexing of facts (shows what indexing saves):
+
+| facts | goals expanded | unifications | time ms |
+|---|---|---|---|
+| 102 | 23 | 448 | 1.3 |
+| 1,001 | 29 | 5,429 | 10.1 |
+| 10,001 | 41 | 77,817 | 142.6 |
+
+## 6C. A left-recursive rule on which naive backward chaining never terminates
+
+Replace R2 by the left-recursive  Manages(m,e) ΓçÉ Manages(m,x) Γêº ReportsTo(e,x).  Query: Manages(?m, e) for the owner e of the request.
+
+| facts | method | outcome | answers | goals expanded | unifications | max depth | repeated subgoals | time ms |
+|---|---|---|---|---|---|---|---|---|
+| 102 | right-recursive baseline (R2 as before) | terminates | 3 | 12 | 14 | 4 | 4 | - |
+| 102 | naive BC, left-recursive | NEVER TERMINATES: stopped by the 5,000-goal budget | 0 | 5001 | 145873 | 76 | 4936 | 582 |
+| 102 | remedy 1: depth bound 14 | terminates (depth bound 14); answers = baseline: True | 3 | 843 | 22867 | 15 | 779 | 70 |
+| 102 | remedy 2: tabling (memoised answers) | terminates; answers = baseline: True | 3 | 6 table evaluations, 2 passes | 5,173 | - | - | 16 |
+| 1,001 | right-recursive baseline (R2 as before) | terminates | 4 | 15 | 18 | 5 | 5 | - |
+| 1,001 | naive BC, left-recursive | NEVER TERMINATES: stopped by the 5,000-goal budget | 0 | 5001 | 1158865 | 8 | 4404 | 2993 |
+| 1,001 | remedy 1: depth bound 14 | terminates (depth bound 14); answers = baseline: True | 4 | 12539 | 3388827 | 15 | 11943 | 8372 |
+| 1,001 | remedy 2: tabling (memoised answers) | terminates; answers = baseline: True | 4 | 8 table evaluations, 3 passes | 846,164 | - | - | 2119 |
+| 10,001 | right-recursive baseline (R2 as before) | terminates | 6 | 21 | 26 | 7 | 7 | - |
+| 10,001 | naive BC, left-recursive | NEVER TERMINATES: stopped by the 1,500-goal budget | 0 | 1501 | 2997 | 2 | 0 | 23 |
+| 10,001 | remedy 1: depth bound 14 | budget (1,500 goals) exceeded; answers = baseline: None | 0 | 1501 | 2997 | 2 | 0 | 23 |
+| 10,001 | remedy 2: tabling | NOT RUN at this size: cost grew x164 from 102 to 1,001 facts (5,173 -> 846,164 unifications), i.e. > 10^7 unifications here | - | - | - | - | - | - |
